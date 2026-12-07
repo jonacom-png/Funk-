@@ -8,12 +8,30 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var imageName =  ""
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text("Who Brings the Funk?")
+                .bold()
+                .font(.largeTitle)
+        }
+        HStack{
+            Button("earth") {
+                imageName = "globe"
+            }
+            Button("wind") {
+                imageName = "wind"
+            }
+            Button("fire") {
+                imageName = "flame"
+            }
+
+        }
+        .buttonStyle(.borderedProminent)
+        VStack{
+            Image(systemName: imageName)
+                .resizable()
+                .scaledToFit()
         }
         .padding()
     }
